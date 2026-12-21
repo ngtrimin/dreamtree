@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4efe4">
+<title>Những goals của tôi</title>
+<style>
+  html { background: #f4efe4; }
+  body {
+    margin: 0; min-height: 100vh; color: #2f2a24;
+    background: radial-gradient(ellipse at 50% 40%, #faf7f0 0%, #f4efe4 55%, #ece4d4 100%) fixed;
+    font: 18px/1.6 "Noto Serif", Cambria, "Times New Roman", Times, serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .js body { overflow: hidden; overscroll-behavior: none; }
+
+  /* the plain list: shown as-is without JavaScript, read by screen readers otherwise */
+  .list { max-width: 34rem; margin: 2rem auto; padding: 0 24px 0 3em; }
+  .list li { margin-bottom: .6em; }
+  .js .list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0; }
+
+  #jar { position: fixed; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; cursor: grab; }
+  .js #jar { display: block; }
+  #jar.over { cursor: pointer; }
+  #jar.held { cursor: grabbing; }
+
+  /* the one line of text: how to read a goal (only useful when the jar is there) */
+  footer { display: none; }
+  .js footer {
+    display: block; position: fixed; left: 0; right: 0; bottom: max(24px, env(safe-area-inset-bottom)); margin: 0; padding: 0 24px;
+    font-size: 15px; color: #7a6c5b; text-align: center; letter-spacing: .02em; pointer-events: none;
+  }
+
+  /* keyboard access: a row of numbers that appears when tabbed into */
+  .keys {
+    position: fixed; left: 0; right: 0; bottom: 64px; z-index: 3;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 12px;
+    transform: translateY(400%); transition: transform .2s;
+  }
+  .keys:focus-within { transform: none; }
+  .keys button { font: 13px/1 inherit; padding: 8px 10px; border: 1px solid #c9b89b; border-radius: 4px; background: #fbf7ef; color: #2f2a24; cursor: pointer; }
+
+  /* an unfolded star: a long strip of paper, its creases still showing */
+  .veil {
+    position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(244, 239, 228, .72);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); cursor: pointer;
+  }
+  .veil[hidden] { display: none; }
+  .strip {
+    position: relative; box-sizing: border-box; width: min(560px, calc(100vw - 36px)); margin: 0; padding: 20px 22px 20px 56px;
+    font-size: clamp(20px, 5.2vw, 25px); line-height: 1.45; overflow-wrap: anywhere;
+    background-color: #f2e2ad;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 57px, rgba(40,70,110,.10) 57px 58px, transparent 58px 60px),
+      linear-gradient(180deg, rgba(255,255,255,.35), rgba(20,40,80,.06));
+    box-shadow: 0 12px 30px rgba(70, 50, 25, .16), 0 1px 2px rgba(70, 50, 25, .12);
+    transform: rotate(-1.2deg);
+  }
+  .strip.dark {
+    color: #eef4fb;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 57px, rgba(255,255,255,.13) 57px 58px, transparent 58px 60px),
+      linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.1));
+  }
+  .strip.dark .no { color: rgba(255,255,255,.6); }
+  .strip .no { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 13px; letter-spacing: .12em; color: rgba(70,50,25,.5); }
+  .fold { margin: 1.4rem 0 0; font-size: .8rem; font-style: italic; color: #998a76; }
+  .closebtn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<ol class="list" id="wishes">
+  <li>Third Prize, ICPC Asia Pacific Regional 2027</li>
+  <li>Third Prize, ICPC Northern Provincial 2027</li>
+  <li>Third Prize, ICPC Vietnam National 2027</li>
+  <li>Khuyến Khích, Olympic Tin Sinh Viên - Siêu Cúp 2027</li>
+  <li>Huy Chương Đồng, Olympic Bậc THPT - ĐHQGHN 2027</li>
+  <li>Giải Ba, HSG Thành Phố - Bảng B 2027</li>
+  <li>Giải Ba, HSGQG 2027</li>
+  <li>Giải Ba, Tin Học Trẻ Miền Bắc - Bảng C 2027</li>
+  <li>Huy Chương Bạc, Trại Hè Tin Học Miền Bắc 2027</li>
+  <li>Platinum, USACO 2027</li>
+  <li>SAT 1560 và 5/5 AP Calculus BC, Statistics</li>
+  <li>Đỗ trường đại học Tokyo</li>
+  <li>Đỗ học bổng chính phủ MEXT</li>
+  <li>N2-N1 JLPT</li>
+  <li>Kiếm được việc làm nghiên cứu liên quan đến trí tuệ nhân tạo ở Nhật với mức lương đủ cao sau khi học xong</li>
+  <li>Tiếp tục học lên thạc sĩ-tiến sĩ và sau đó học hàm</li>
+  <li>Mua nhà ở nhật, cưới vợ nhật và 2 con</li>
+  <li>Chuyển cả gia đình sang nhật ở và sống ở nhật</li>
+  <li>Được đi công tác hội thảo và nghiên cứu ở các nước</li>
+</ol>
+<canvas id="jar" aria-hidden="true"></canvas>
+<nav class="keys" id="keys" aria-label="Mở từng goal"></nav>
+<div class="veil" id="veil" hidden>
+  <p class="strip" id="strip" role="dialog" aria-modal="true" aria-labelledby="strip-text"><span class="no" id="strip-no"></span><span id="strip-text"></span></p>
+  <p class="fold">chạm để gấp lại</p>
+  <button type="button" class="closebtn" id="closebtn">Gấp lại</button>
+</div>
+<footer id="foot">ấn vào ngôi sao để xem goal</footer>
+
+<script>
+(function () {
+  "use strict";
+  var wishes = Array.prototype.map.call(document.querySelectorAll("#wishes li"), function (li) { return li.textContent.trim(); }).filter(Boolean);
+  var n = wishes.length;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canvas = document.getElementById("jar"), ctx = canvas.getContext("2d");
+  if (!n) document.getElementById("foot").textContent = "lọ còn trống";
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+
+  // only the blues of the sea: white, pale and sky blue, down to deep navy
+  var BLUES = ["#ffffff", "#f0f6fc", "#dbeaf6", "#c2dbf0", "#a3c7e7", "#81b0dc", "#5e95cb", "#4079b5", "#2c5f9b", "#1e4781", "#13305f"];
+  function lum(hex) { var v = parseInt(hex.slice(1), 16); return (0.299 * (v >> 16) + 0.587 * (v >> 8 & 255) + 0.114 * (v & 255)) / 255; }
+  var W, H, dpr, J;
+  var jar = { x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, restX: 0, restY: 0, prevVx: 0, tag: 0.1, tagV: 0 };
+  var gx = 0, gy = 1, G = 2400;
+  var stars = [];
+  var corkPores = [];
+  for (var k = 0; k < 14; k++) corkPores.push([rnd(), rnd(), 0.6 + rnd() * 0.8]);
+
+  // ---------------- the container: a five-pointed glass star with a short neck and a cork on its top point ----------------
+  // local frame: origin at the star's centre, y pointing down
+  function buildShape(R) {
+    var ri = R * 0.52, pts = [], k, a;
+    for (k = 0; k < 10; k++) {
+      a = -Math.PI / 2 + k * Math.PI / 5;
+      pts.push([Math.cos(a) * (k % 2 ? ri : R), Math.sin(a) * (k % 2 ? ri : R)]);
+    }
+    var cutY = -R * 0.8, p9 = pts[9], t = (cutY - p9[1]) / (pts[0][1] - p9[1]);
+    var nx = Math.abs(p9[0] * (1 - t)), neckTop = -R * 0.92;          // top point cut flat, neck raised there
+    var poly = [[-nx, cutY], [-nx, neckTop], [nx, neckTop], [nx, cutY]].concat(pts.slice(1));
+    var radii = poly.map(function (p, i) { return i < 4 ? 2.5 : (i % 2 ? R * 0.075 : R * 0.035); });
+    return { R: R, ri: ri, poly: poly, radii: radii, nx: nx, cutY: cutY, neckTop: neckTop, bottomY: Math.sin(Math.PI * 0.3) * R, cork: R * 0.11 };
+  }
+  function shapePath() {
+    var P = J.poly, m = P.length, a = P[m - 1], b = P[0];
+    ctx.beginPath();
+    ctx.moveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+    for (var i = 0; i < m; i++) {
+      var p = P[i], q = P[(i + 1) % m];
+      ctx.arcTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, J.radii[i]);
+    }
+    ctx.closePath();
+  }
+  function toLocal(x, y) {
+    var c = Math.cos(jar.a), s = Math.sin(jar.a), dx = x - jar.x, dy = y - jar.y;
+    return [c * dx + s * dy, -s * dx + c * dy];
+  }
+  function toWorld(lx, ly) {
+    var c = Math.cos(jar.a), s = Math.sin(jar.a);
+    return [jar.x + c * lx - s * ly, jar.y + s * lx + c * ly];
+  }
+  function starRadius() {
+    var area = 5 * J.R * J.ri * Math.sin(Math.PI / 5);
+    return n ? clamp(Math.sqrt(0.36 * area / (Math.PI * n)), 10, J.R * 0.16) : 0;
+  }
+
+  function layout() {
+    var oldJ = J, keep = stars.map(function (s) { return toLocal(s.x, s.y); });
+    W = innerWidth; H = innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    J = buildShape(Math.min(235, W * 0.45, H * 0.3));
+    jar.restX = W / 2;
+    jar.restY = Math.min(H - J.bottomY - 56, H * 0.5 + J.R * 0.12);
+    jar.x = jar.restX; jar.y = jar.restY; jar.vx = jar.vy = 0;
+    var r = starRadius(), k = oldJ ? J.R / oldJ.R : 1;
+    stars.forEach(function (s, i) {
+      s.r = r;
+      if (oldJ && s.state === "jar") {
+        var p = toWorld(keep[i][0] * k, keep[i][1] * k);
+        s.x = s.px = p[0]; s.y = s.py = p[1];
+      }
+    });
+  }
+
+  // ---------------- stars ----------------
+  for (var i = 0; i < n; i++) {
+    var col = BLUES[(1 + i * 4) % BLUES.length];
+    stars.push({ i: i, x: 0, y: 0, px: 0, py: 0, r: 0, rot: rnd() * 6.28, color: col, dark: lum(col) < 0.5, state: "wait", spawnAt: 0, scale: 1 });
+  }
+  layout();
+  var t0 = performance.now();
+  stars.forEach(function (s, i) { s.spawnAt = reduce ? 0 : t0 + 350 + i * Math.min(110, 1800 / Math.max(n, 1)); });
+
+  function pourIn(s, fromTop) {
+    var lx, ly;
+    if (fromTop) { lx = (rnd() * 2 - 1) * Math.max(0, J.R * 0.2 - s.r); ly = -J.R * 0.55; }
+    else { lx = (rnd() * 2 - 1) * J.R * 0.3; ly = rnd() * J.R * 0.3; }
+    var p = toWorld(lx, ly);
+    s.x = s.px = p[0]; s.y = s.py = p[1];
+    s.state = "jar";
+  }
+
+  // keep a star (a circle) inside the star-shaped glass: push it off the nearest edge
+  function walls(s) {
+    var c = Math.cos(jar.a), sn = Math.sin(jar.a), dx = s.x - jar.x, dy = s.y - jar.y;
+    var lx = c * dx + sn * dy, ly = -sn * dx + c * dy, r = s.r, P = J.poly, m = P.length;
+    var inside = false, best = Infinity, qx = 0, qy = 0;
+    for (var i = 0, j = m - 1; i < m; j = i++) {
+      var ax = P[j][0], ay = P[j][1], bx = P[i][0], by = P[i][1];
+      if ((by > ly) !== (ay > ly) && lx < (ax - bx) * (ly - by) / (ay - by) + bx) inside = !inside;
+      var ex = bx - ax, ey = by - ay, t = clamp(((lx - ax) * ex + (ly - ay) * ey) / (ex * ex + ey * ey), 0, 1);
+      var px = ax + ex * t, py = ay + ey * t, d2 = (lx - px) * (lx - px) + (ly - py) * (ly - py);
+      if (d2 < best) { best = d2; qx = px; qy = py; }
+    }
+    var d = Math.sqrt(best);
+    if (inside && d >= r) return;
+    var ux, uy;
+    if (d > 1e-6) { ux = (lx - qx) / d; uy = (ly - qy) / d; if (!inside) { ux = -ux; uy = -uy; } }
+    else { var l = Math.hypot(lx, ly) || 1; ux = -lx / l; uy = -ly / l; }
+    lx = qx + ux * r; ly = qy + uy * r;
+    s.x = jar.x + c * lx - sn * ly; s.y = jar.y + sn * lx + c * ly;
+    s.px += (s.x - s.px) * 0.06; s.py += (s.y - s.py) * 0.06;         // a little friction against the glass
+  }
+  function collide() {
+    for (var a = 0; a < stars.length; a++) {
+      var A = stars[a]; if (A.state !== "jar") continue;
+      for (var b = a + 1; b < stars.length; b++) {
+        var B = stars[b]; if (B.state !== "jar") continue;
+        var dx = B.x - A.x, dy = B.y - A.y, min = A.r + B.r, d2 = dx * dx + dy * dy;
+        if (d2 < min * min && d2 > 1e-6) {
+          var d = Math.sqrt(d2), q = (min - d) / d * 0.5;
+          A.x -= dx * q; A.y -= dy * q; B.x += dx * q; B.y += dy * q;
+        }
+      }
+    }
+  }
+  function physics(dt) {
+    var s, j;
+    for (j = 0; j < stars.length; j++) {
+      s = stars[j]; if (s.state !== "jar") continue;
+      var vx = (s.x - s.px) * 0.996, vy = (s.y - s.py) * 0.996;
+      s.px = s.x; s.py = s.y;
+      s.x += vx + gx * G * dt * dt; s.y += vy + gy * G * dt * dt;
+    }
+    for (var it = 0; it < 3; it++) {
+      collide();
+      for (j = 0; j < stars.length; j++) if (stars[j].state === "jar") walls(stars[j]);
+    }
+    for (j = 0; j < stars.length; j++) { s = stars[j]; if (s.state === "jar") s.rot += (s.x - s.px) / s.r * 0.5; }
+  }
+
+  // ---------------- the container follows a drag, then springs back and wobbles ----------------
+  var press = null, pointer = null;
+  function moveJar(dt) {
+    var tx, ty, targetA = 0;
+    jar.prevVx = jar.vx;
+    if (press && press.dragging && pointer) {
+      tx = clamp(pointer.x + press.ox, J.R * 0.5, W - J.R * 0.5);
+      ty = clamp(pointer.y + press.oy, -J.neckTop + J.cork + 60, H - J.bottomY - 6);
+      jar.vx = jar.vx * 0.5 + (tx - jar.x) / dt * 0.5;
+      jar.vy = jar.vy * 0.5 + (ty - jar.y) / dt * 0.5;
+      jar.x = tx; jar.y = ty;
+      targetA = clamp(jar.vx * 0.0005, -0.55, 0.55);
+    } else {
+      jar.vx += (-90 * (jar.x - jar.restX) - 11 * jar.vx) * dt;
+      jar.vy += (-90 * (jar.y - jar.restY) - 11 * jar.vy) * dt;
+      jar.x += jar.vx * dt; jar.y += jar.vy * dt;
+    }
+    jar.va += (-140 * (jar.a - targetA) - 9 * jar.va) * dt;
+    jar.a += jar.va * dt;
+    // the little tag on the twine swings with the container
+    var acc = (jar.vx - jar.prevVx) / dt;
+    jar.tagV += (-14 * Math.sin(jar.tag) - acc * 0.0025 - 2.4 * jar.tagV) * dt;
+    jar.tag += jar.tagV * dt;
+  }
+
+  // ---------------- drawing ----------------
+  function starPath(R) {
+    var ri = R * 0.52;
+    ctx.beginPath();
+    for (var k = 0; k < 10; k++) {
+      var a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? ri : R;
+      if (k) ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); else ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    ctx.closePath();
+  }
+  function drawStar(x, y, R, rot, color, dark) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.lineJoin = "round";
+    starPath(R);                                                                       // a fine edge, so white stars still read
+    ctx.lineWidth = R * 0.34 + 2; ctx.strokeStyle = dark ? "rgba(6,20,46,0.55)" : "rgba(40,70,110,0.3)"; ctx.stroke();
+    ctx.lineWidth = R * 0.34; ctx.fillStyle = color; ctx.strokeStyle = color; ctx.fill(); ctx.stroke();   // puffed, rounded points
+    var g = ctx.createRadialGradient(-R * 0.35, -R * 0.4, R * 0.1, 0, 0, R * 1.25);
+    g.addColorStop(0, dark ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.4)");
+    g.addColorStop(0.6, "rgba(255,255,255,0)");
+    g.addColorStop(1, "rgba(10,30,70,0.1)");
+    ctx.fillStyle = g; ctx.strokeStyle = g;
+    starPath(R); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = dark ? "rgba(255,255,255,0.22)" : "rgba(40,70,110,0.2)"; ctx.lineWidth = Math.max(0.8, R * 0.04);
+    ctx.beginPath();                                                                   // creases
+    for (var k = 1; k < 10; k += 2) { var a = -Math.PI / 2 + k * Math.PI / 5; ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * R * 0.52, Math.sin(a) * R * 0.52); }
+    ctx.stroke();
+    ctx.restore();
+  }
+  function draw(now) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var R = J.R, nx = J.nx;
+
+    // shadow under the two lower points: smaller and fainter when lifted
+    var lift = Math.max(0, jar.restY - jar.y), f = 1 - Math.min(lift / 500, 0.6);
+    ctx.fillStyle = "rgba(60,62,70," + (0.12 * f).toFixed(3) + ")";
+    ctx.beginPath(); ctx.ellipse(jar.x, jar.restY + J.bottomY + 5, R * 0.78 * f, R * 0.05 * f, 0, 0, Math.PI * 2); ctx.fill();
+
+    // glass, back side
+    ctx.save(); ctx.translate(jar.x, jar.y); ctx.rotate(jar.a);
+    shapePath(); ctx.fillStyle = "rgba(255,255,255,0.32)"; ctx.fill();
+    ctx.restore();
+
+    var s, i;
+    for (i = 0; i < stars.length; i++) { s = stars[i]; if (s.state === "jar") drawStar(s.x, s.y, s.r * 0.9, s.rot, s.color, s.dark); }
+
+    // glass, front side: tint, outline, inner edge, highlights, cork, twine
+    ctx.save(); ctx.translate(jar.x, jar.y); ctx.rotate(jar.a);
+    var shade = ctx.createLinearGradient(-R, 0, R, 0);
+    shade.addColorStop(0, "rgba(255,255,255,0)"); shade.addColorStop(0.75, "rgba(120,150,175,0)"); shade.addColorStop(1, "rgba(120,150,175,0.14)");
+    shapePath(); ctx.fillStyle = shade; ctx.fill();
+    ctx.lineJoin = "round"; ctx.lineWidth = 3; ctx.strokeStyle = "rgba(84,104,124,0.5)"; ctx.stroke();
+    ctx.save(); ctx.scale(0.955, 0.955); shapePath(); ctx.lineWidth = 1.6; ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.stroke(); ctx.restore();
+    var P = J.poly, p8 = P[11], p9 = P[12];                                     // left point and the inner corner above it
+    function along(a, b, t, ox, oy) { return [a[0] + (b[0] - a[0]) * t + ox, a[1] + (b[1] - a[1]) * t + oy]; }
+    ctx.lineCap = "round"; ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = R * 0.03;
+    var h1 = along(p9, p8, 0.18, 0, R * 0.065), h2 = along(p9, p8, 0.7, 0, R * 0.055);
+    ctx.beginPath(); ctx.moveTo(h1[0], h1[1]); ctx.lineTo(h2[0], h2[1]); ctx.stroke();
+    var h3 = along(p9, P[0], 0.25, R * 0.05, 0), h4 = along(p9, P[0], 0.65, R * 0.045, 0);
+    ctx.lineWidth = R * 0.018;
+    ctx.beginPath(); ctx.moveTo(h3[0], h3[1]); ctx.lineTo(h4[0], h4[1]); ctx.stroke();
+    // rim at the top of the neck
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(84,104,124,0.55)";
+    ctx.beginPath(); ctx.moveTo(-nx - 4, J.neckTop + 1); ctx.lineTo(nx + 4, J.neckTop + 1); ctx.stroke();
+    // cork
+    var cw = nx * 2.3, ch = J.cork, cy = J.neckTop - ch * 0.75;
+    var cg = ctx.createLinearGradient(-cw / 2, 0, cw / 2, 0);
+    cg.addColorStop(0, "#b98f5d"); cg.addColorStop(0.45, "#d2ab7a"); cg.addColorStop(1, "#a57d4c");
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.moveTo(-cw / 2 + 3, cy + ch); ctx.lineTo(-cw / 2, cy + 5); ctx.quadraticCurveTo(-cw / 2, cy, -cw / 2 + 5, cy);
+    ctx.lineTo(cw / 2 - 5, cy); ctx.quadraticCurveTo(cw / 2, cy, cw / 2, cy + 5); ctx.lineTo(cw / 2 - 3, cy + ch); ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "rgba(95,64,30,0.35)";
+    corkPores.forEach(function (p) { ctx.beginPath(); ctx.arc(-cw / 2 + 5 + p[0] * (cw - 10), cy + 3 + p[1] * (ch - 6), p[2], 0, Math.PI * 2); ctx.fill(); });
+    // twine round the neck, knotted on the right
+    var ty = (J.cutY + J.neckTop) / 2;
+    ctx.strokeStyle = "#8d7350"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-nx - 1, ty - 2); ctx.lineTo(nx + 1, ty + 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-nx - 1, ty + 2); ctx.lineTo(nx + 1, ty - 1); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(nx + 6, ty - 3.5, 6, 3.5, -0.5, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(nx + 6, ty + 4.5, 6, 3.5, 0.5, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    // the tag hangs from the knot and swings with real (world) gravity
+    var knot = toWorld(nx + 3, ty + 1), L = R * 0.17, tw = R * 0.24, th = R * 0.14;
+    ctx.save(); ctx.translate(knot[0], knot[1]); ctx.rotate(jar.tag);
+    ctx.strokeStyle = "#8d7350"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, L); ctx.stroke();
+    ctx.translate(0, L);
+    ctx.fillStyle = "#e7d5b2"; ctx.strokeStyle = "rgba(120,90,50,0.4)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(-tw * 0.25, 0); ctx.lineTo(tw * 0.25, 0); ctx.lineTo(tw / 2, th * 0.3); ctx.lineTo(tw / 2, th); ctx.lineTo(-tw / 2, th); ctx.lineTo(-tw / 2, th * 0.3); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f4efe4"; ctx.beginPath(); ctx.arc(0, th * 0.2, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#5a4630"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "italic " + Math.round(th * 0.36) + 'px "Noto Serif", Cambria, "Times New Roman", serif';
+    ctx.fillText("goals", 0, th * 0.64);
+    ctx.restore();
+
+    // stars on their way out or back in, drawn above the glass
+    for (i = 0; i < stars.length; i++) { s = stars[i]; if (s.state === "fly") drawStar(s.x, s.y, s.r * 0.9 * s.scale, s.rot, s.color, s.dark); }
+  }
+
+  // ---------------- opening a star ----------------
+  var veil = document.getElementById("veil"), strip = document.getElementById("strip");
+  var stripNo = document.getElementById("strip-no"), stripText = document.getElementById("strip-text");
+  var closeBtn = document.getElementById("closebtn");
+  var current = null, closing = false, returnFocus = null;
+  function ease(p) { return 1 - Math.pow(1 - p, 3); }
+  function fly(s, to, scaleTo, dur, done) {
+    s.state = "fly";
+    s.fx = s.x; s.fy = s.y; s.tx = to[0]; s.ty = to[1]; s.s0 = s.scale; s.s1 = scaleTo;
+    s.ft = performance.now(); s.fd = reduce ? 1 : dur; s.done = done;
+    wake();
+  }
+  function open(s) {
+    if (current || s.state !== "jar") return;
+    current = s;
+    returnFocus = document.activeElement;
+    fly(s, [W / 2, H * 0.45], 2.6, 420, function () {
+      s.state = "out";
+      stripNo.textContent = String(s.i + 1).padStart(2, "0");
+      stripText.textContent = wishes[s.i];
+      strip.style.backgroundColor = s.color;
+      strip.classList.toggle("dark", s.dark);
+      veil.hidden = false;
+      if (!reduce && strip.animate) {
+        strip.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 560, easing: "cubic-bezier(.3,.7,.2,1)" });
+        veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
+      }
+      closeBtn.focus({ preventScroll: true });
+    });
+  }
+  function closeStrip() {
+    if (!current || closing || veil.hidden) return;
+    closing = true;
+    var s = current;
+    function back() {
+      veil.hidden = true;
+      s.x = W / 2; s.y = H * 0.45; s.scale = 2.6;
+      var mouth = toWorld(0, -J.R * 0.5);
+      fly(s, mouth, 1, 520, function () {
+        s.state = "jar"; s.scale = 1; s.px = s.x; s.py = s.y - 1;
+        current = null; closing = false;
+        if (returnFocus && returnFocus.focus && returnFocus !== document.body) returnFocus.focus({ preventScroll: true });
+      });
+    }
+    if (!reduce && strip.animate) {
+      strip.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(0 100% 0 0)" }], { duration: 380, easing: "cubic-bezier(.5,0,.7,.4)" }).onfinish = back;
+    } else back();
+  }
+  veil.addEventListener("click", closeStrip);
+  closeBtn.addEventListener("click", function (e) { e.stopPropagation(); closeStrip(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeStrip(); });
+
+  var keys = document.getElementById("keys");
+  stars.forEach(function (s) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = String(s.i + 1).padStart(2, "0");
+    b.setAttribute("aria-label", "Mở goal số " + (s.i + 1));
+    b.addEventListener("click", function () { if (s.state === "jar") open(s); });
+    keys.appendChild(b);
+  });
+
+  // ---------------- pointer: drag anywhere to shake, a short tap on a star opens it ----------------
+  function starAt(x, y) {
+    for (var i = stars.length - 1; i >= 0; i--) {
+      var s = stars[i];
+      if (s.state === "jar" && Math.hypot(s.x - x, s.y - y) < s.r * 1.15) return s;
+    }
+    return null;
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    if (press) return;
+    canvas.setPointerCapture(e.pointerId);
+    press = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), dragging: false, ox: jar.x - e.clientX, oy: jar.y - e.clientY };
+    wake();
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!press || e.pointerId !== press.id) {
+      if (e.pointerType === "mouse") canvas.classList.toggle("over", !!starAt(e.clientX, e.clientY));
+      return;
+    }
+    if (!press.dragging && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) {
+      press.dragging = true; canvas.classList.add("held");
+    }
+    if (press.dragging) { pointer = { x: e.clientX, y: e.clientY }; wake(); }
+  });
+  function release(e) {
+    if (!press || e.pointerId !== press.id) return;
+    if (!press.dragging && e.type === "pointerup" && performance.now() - press.t < 600) {
+      var s = starAt(e.clientX, e.clientY);
+      if (s) open(s);
+    }
+    press = null; pointer = null;
+    canvas.classList.remove("held");
+    wake();
+  }
+  canvas.addEventListener("pointerup", release);
+  canvas.addEventListener("pointercancel", release);
+
+  // phones: tilting moves the stars; a shake jolts them (where the browser allows it without asking)
+  addEventListener("deviceorientation", function (e) {
+    if (e.gamma == null) return;
+    var g = clamp(e.gamma, -70, 70) * Math.PI / 180;
+    gx = Math.sin(g); gy = Math.cos(g);
+    wake();
+  });
+  addEventListener("devicemotion", function (e) {
+    var a = e.acceleration;
+    if (!a || a.x == null) return;
+    var m = Math.hypot(a.x, a.y);
+    if (m < 3) return;
+    stars.forEach(function (s) { if (s.state === "jar") { s.px += a.x * 0.6; s.py -= a.y * 0.6; } });
+    wake();
+  });
+  addEventListener("resize", function () { layout(); wake(); });
+
+  // ---------------- loop (sleeps once everything has settled) ----------------
+  var running = false, last = 0, calm = 0;
+  function wake() { if (!running) { running = true; last = performance.now(); calm = 0; requestAnimationFrame(frame); } }
+  function frame(now) {
+    var dt = Math.min((now - last) / 1000, 1 / 30);
+    last = now;
+    var i, s;
+    for (i = 0; i < stars.length; i++) {
+      s = stars[i];
+      if (s.state === "wait" && now >= s.spawnAt) pourIn(s, !reduce);
+    }
+    var steps = 2, h = dt / steps;
+    for (var k = 0; k < steps; k++) { moveJar(h); physics(h); }
+    for (i = 0; i < stars.length; i++) {
+      s = stars[i];
+      if (s.state !== "fly") continue;
+      var p = clamp((now - s.ft) / s.fd, 0, 1), e = ease(p);
+      s.x = s.fx + (s.tx - s.fx) * e;
+      s.y = s.fy + (s.ty - s.fy) * e - Math.sin(Math.PI * e) * 40;
+      s.scale = s.s0 + (s.s1 - s.s0) * e;
+      s.rot += 0.12;
+      if (p >= 1) { var cb = s.done; s.done = null; if (cb) cb(); }
+    }
+    draw(now);
+
+    var motion = Math.abs(jar.x - jar.restX) + Math.abs(jar.y - jar.restY) + Math.abs(jar.vx) * 0.01 + Math.abs(jar.a) * 100 + Math.abs(jar.tagV) * 10;
+    for (i = 0; i < stars.length; i++) {
+      s = stars[i];
+      if (s.state === "jar") motion += Math.abs(s.x - s.px) + Math.abs(s.y - s.py);
+      else if (s.state !== "out") motion += 10;
+    }
+    calm = (motion < 0.05 * Math.max(n, 1) + 0.3 && !press) ? calm + 1 : 0;
+    if (calm > 90) { running = false; return; }
+    requestAnimationFrame(frame);
+  }
+  wake();
+})();
+</script>
+</body>
+</html>
